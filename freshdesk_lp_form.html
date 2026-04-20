@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Freshdesk — Book a Demo | AI-Powered Customer Service</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --green:   #1BAE84;
+    --green-d: #13896A;
+    --green-l: #D1FAE5;
+    --green-xl:#ECFDF5;
+    --bg-alt:  #F8F9FA;
+    --dark:    #111827;
+    --text:    #374151;
+    --muted:   #6B7280;
+    --border:  #E5E7EB;
+    --orange:  #F97316;
+    --orange-l:#FFF7ED;
+    --purple:  #7C3AED;
+    --purple-l:#F5F3FF;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,.06);
+    --shadow:    0 4px 16px rgba(0,0,0,.08);
+    --shadow-lg: 0 20px 60px rgba(0,0,0,.12);
+    --radius: 14px;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; color: var(--text); background: #fff; overflow-x: hidden; }
+  a { text-decoration: none; color: inherit; }
+
+  .container { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
+  .section { padding: 88px 0; }
+  .section-sm { padding: 60px 0; }
+  .section-title { font-size: clamp(28px, 3.2vw, 42px); font-weight: 800; color: var(--dark); line-height: 1.12; letter-spacing: -.025em; }
+  .section-sub { font-size: 17px; color: var(--muted); line-height: 1.7; margin-top: 14px; max-width: 580px; }
+  .center { text-align: center; }
+  .center .section-sub { margin: 14px auto 0; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+
+  /* pill label */
+  .pill { display:inline-flex; align-items:center; gap:7px; font-size:12px; font-weight:600; color:var(--muted); background:#fff; border:1px solid var(--border); border-radius:99px; padding:5px 14px; margin-bottom:20px; letter-spacing:.04em; text-transform:uppercase; }
+  .pill-dot { width:7px; height:7px; border-radius:50%; flex-shrink:0; }
+
+  /* NAV */
+  .nav { position:sticky; top:0; z-index:100; background:rgba(255,255,255,.96); backdrop-filter:blur(14px); border-bottom:1px solid var(--border); }
+  .nav-inner { display:flex; align-items:center; justify-content:space-between; height:64px; gap:24px; }
+  .nav-logo { display:flex; align-items:center; gap:9px; font-size:17px; font-weight:700; color:var(--dark); flex-shrink:0; letter-spacing:-.01em; }
+  .nav-logo svg { width:28px; height:28px; }
+  .nav-links { display:flex; align-items:center; gap:2px; }
+  .nav-links a { font-size:14px; font-weight:500; color:var(--muted); padding:6px 14px; border-radius:6px; transition:all .15s; }
+  .nav-links a:hover { color:var(--dark); background:var(--bg-alt); }
+  .nav-cta { display:flex; align-items:center; gap:10px; }
+  .nav-existing { font-size:13px; color:var(--muted); }
+  .nav-existing a { color:var(--green-d); font-weight:500; }
+
+  /* BTN */
+  .btn { display:inline-flex; align-items:center; gap:7px; font-family:'Inter',sans-serif; font-size:15px; font-weight:600; cursor:pointer; border:none; border-radius:9px; padding:13px 24px; transition:all .18s; }
+  .btn-primary { background:var(--dark); color:#fff; }
+  .btn-primary:hover { background:#1f2937; transform:translateY(-1px); box-shadow:0 6px 20px rgba(17,24,39,.22); }
+  .btn-outline { background:transparent; color:var(--dark); border:1.5px solid var(--border); }
+  .btn-outline:hover { border-color:#9CA3AF; background:var(--bg-alt); }
+  .btn-green { background:var(--green); color:#fff; }
+  .btn-green:hover { background:var(--green-d); transform:translateY(-1px); }
+  .btn-ghost { background:rgba(255,255,255,.1); color:#fff; border:1.5px solid rgba(255,255,255,.2); }
+  .btn-ghost:hover { background:rgba(255,255,255,.18); }
+  .btn-lg { font-size:16px; padding:15px 32px; border-radius:10px; }
+
+  /* ── HERO ── */
+  .hero {
+    background: #fff;
+    padding: 72px 0 80px;
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+    position: relative;
+  }
+  .hero::before {
+    content:''; position:absolute; top:-200px; right:-100px;
+    width:600px; height:600px; border-radius:50%;
+    background:radial-gradient(circle,rgba(27,174,132,.045) 0%,transparent 70%);
+    pointer-events:none;
+  }
+  .hero-grid { display:grid; grid-template-columns:1fr 480px; gap:64px; align-items:center; }
+  .hero-left { max-width:540px; }
+  .hero h1 { font-size:clamp(36px,4.2vw,56px); font-weight:900; color:var(--dark); line-height:1.07; margin-bottom:24px; letter-spacing:-.03em; }
+  .hero h1 em { color:var(--green); font-style:normal; }
+  .hero-sub { font-size:18px; color:var(--muted); line-height:1.7; margin-bottom:36px; }
+
+  /* Benefit bullets */
+  .benefit-list { display:flex; flex-direction:column; gap:12px; margin-bottom:36px; }
+  .benefit-item { display:flex; align-items:flex-start; gap:12px; }
+  .benefit-icon { width:28px; height:28px; border-radius:8px; background:var(--green-xl); display:flex; align-items:center; justify-content:center; font-size:13px; flex-shrink:0; border:1px solid var(--green-l); }
+  .benefit-text { font-size:15px; color:var(--dark); font-weight:500; line-height:1.45; }
+  .benefit-sub { font-size:13px; color:var(--muted); margin-top:1px; }
+
+  /* Customer logos inline */
+  .hero-proof { display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+  .hero-proof-label { font-size:12px; color:var(--muted); font-weight:500; }
+  .hero-proof-logos { display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+  .hp-logo { font-size:13px; font-weight:700; color:#C0C5CC; }
+  .hp-logo.italic { font-style:italic; font-weight:900; font-size:16px; }
+  .hp-logo.light { font-weight:300; letter-spacing:.05em; }
+
+  /* FORM CARD */
+  .form-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 36px 32px;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+  }
+  .form-card::before {
+    content:''; position:absolute; top:0; left:0; right:0; height:4px;
+    background:linear-gradient(90deg, var(--green) 0%, #059669 100%);
+    border-radius:20px 20px 0 0;
+  }
+  .form-header { margin-bottom:24px; }
+  .form-title { font-size:20px; font-weight:800; color:var(--dark); letter-spacing:-.02em; margin-bottom:6px; }
+  .form-subtitle { font-size:14px; color:var(--muted); line-height:1.5; }
+  .form-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .form-field { margin-bottom:16px; }
+  .form-field label { display:block; font-size:13px; font-weight:600; color:var(--dark); margin-bottom:6px; }
+  .form-field input, .form-field select {
+    width:100%; padding:11px 14px; font-family:'Inter',sans-serif;
+    font-size:14px; color:var(--dark); background:#fff;
+    border:1.5px solid var(--border); border-radius:9px;
+    outline:none; transition:border-color .15s, box-shadow .15s;
+    appearance:none;
+  }
+  .form-field input::placeholder { color:#C4C9D4; }
+  .form-field input:focus, .form-field select:focus {
+    border-color:var(--green); box-shadow:0 0 0 3px rgba(27,174,132,.12);
+  }
+  .form-field .select-wrap { position:relative; }
+  .form-field .select-wrap::after { content:'▾'; position:absolute; right:14px; top:50%; transform:translateY(-50%); color:var(--muted); font-size:13px; pointer-events:none; }
+  .form-submit { width:100%; justify-content:center; font-size:16px; padding:15px; border-radius:10px; background:var(--dark); color:#fff; margin-bottom:14px; }
+  .form-submit:hover { background:#1f2937; transform:translateY(-1px); box-shadow:0 6px 20px rgba(17,24,39,.2); }
+  .form-trust { display:flex; align-items:center; justify-content:center; gap:16px; flex-wrap:wrap; }
+  .form-trust-item { display:flex; align-items:center; gap:5px; font-size:12px; color:var(--muted); }
+  .form-trust-item span { font-size:13px; }
+  .form-divider { display:flex; align-items:center; gap:12px; margin:20px 0 16px; }
+  .form-divider-line { flex:1; height:1px; background:var(--border); }
+  .form-divider-text { font-size:12px; color:var(--muted); white-space:nowrap; }
+  .form-trial-btn { width:100%; justify-content:center; font-size:14px; padding:12px; border-radius:9px; }
+  .form-social-proof { margin-top:20px; padding-top:20px; border-top:1px solid var(--border); display:flex; align-items:center; gap:10px; }
+  .form-avatars { display:flex; }
+  .form-avatar { width:28px; height:28px; border-radius:50%; border:2px solid #fff; display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:700; color:#fff; margin-left:-8px; }
+  .form-avatar:first-child { margin-left:0; }
+  .form-sp-text { font-size:12px; color:var(--muted); line-height:1.4; }
+  .form-sp-text strong { color:var(--dark); }
+
+  /* LOGOS */
+  .logos-strip { padding:36px 0; background:#fff; border-bottom:1px solid var(--border); }
+  .logos-label { font-size:11px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:#C4C9D4; margin-bottom:24px; text-align:center; }
+  .logos-row { display:flex; align-items:center; justify-content:center; gap:48px; flex-wrap:wrap; }
+  .logo-wm { color:#BCC0C8; transition:color .2s; cursor:default; user-select:none; line-height:1; }
+  .lw-klarna { font-size:20px; font-weight:900; letter-spacing:-.04em; font-style:italic; }
+  .lw-sp { font-size:13px; font-weight:700; letter-spacing:.03em; }
+  .lw-pepsi { font-size:12px; font-weight:900; letter-spacing:.14em; }
+  .lw-bridge { font-size:14px; font-weight:300; letter-spacing:.07em; }
+  .lw-forbes { font-size:20px; font-weight:800; letter-spacing:-.02em; font-style:italic; }
+  .lw-pearson { font-size:14px; font-weight:600; }
+  .lw-ingram { font-size:11px; font-weight:900; letter-spacing:.16em; }
+  .logos-g2 { display:flex; align-items:center; gap:6px; padding:6px 13px; border-radius:8px; border:1px solid #FDE68A; background:#FFFBEB; }
+  .logos-g2-stars { color:#FBBF24; font-size:12px; letter-spacing:1px; }
+  .logos-g2-text { font-size:12px; font-weight:600; color:#B45309; white-space:nowrap; }
+
+  /* STATS */
+  .stats-section { background:var(--bg-alt); border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+  .stats-grid { display:grid; grid-template-columns:repeat(4,1fr); background:#fff; border:1px solid var(--border); border-radius:18px; overflow:hidden; box-shadow:var(--shadow-sm); }
+  .stat-card { text-align:center; padding:36px 20px; }
+  .stat-card + .stat-card { border-left:1px solid var(--border); }
+  .stat-num { font-size:clamp(36px,4.5vw,52px); font-weight:900; color:var(--dark); line-height:1; margin-bottom:10px; letter-spacing:-.03em; }
+  .stat-label { font-size:14px; color:var(--muted); line-height:1.5; }
+  .stat-source { font-size:12px; color:#C4C9D4; margin-top:24px; text-align:center; }
+
+  /* PROBLEM */
+  .problem-card { background:#fff; border-radius:var(--radius); padding:28px; border:1px solid var(--border); position:relative; overflow:hidden; transition:box-shadow .2s,transform .2s; }
+  .problem-card:hover { box-shadow:var(--shadow); transform:translateY(-3px); }
+  .problem-card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:var(--orange); }
+  .problem-icon { width:44px; height:44px; background:var(--orange-l); border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:20px; margin-bottom:16px; }
+  .problem-title { font-size:16px; font-weight:700; color:var(--dark); margin-bottom:8px; }
+  .problem-body { font-size:14px; color:var(--muted); line-height:1.65; }
+  .problem-transition { background:var(--bg-alt); border-radius:var(--radius); border:1px solid var(--border); padding:24px 32px; margin-top:40px; display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap; }
+  .problem-transition p { font-size:16px; font-weight:600; color:var(--dark); }
+  .problem-transition p em { color:var(--green-d); font-style:normal; }
+
+  /* FEATURES */
+  .features-section { background:var(--bg-alt); }
+  .accordion { border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; margin-top:36px; background:#fff; }
+  .acc-item { border-bottom:1px solid var(--border); }
+  .acc-item:last-child { border-bottom:none; }
+  .acc-header { display:flex; align-items:center; justify-content:space-between; padding:20px 26px; cursor:pointer; transition:background .15s; }
+  .acc-header:hover, .acc-header.open { background:var(--bg-alt); }
+  .acc-title { font-size:16px; font-weight:600; color:var(--dark); }
+  .acc-toggle { width:28px; height:28px; border-radius:50%; background:var(--bg-alt); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; flex-shrink:0; transition:all .2s; }
+  .acc-toggle.open { transform:rotate(45deg); background:var(--dark); border-color:var(--dark); }
+  .acc-toggle svg { width:14px; height:14px; stroke:var(--muted); }
+  .acc-toggle.open svg { stroke:#fff; }
+  .acc-body { display:none; padding:0 26px 26px; }
+  .acc-body.open { display:grid; grid-template-columns:1fr 1fr; gap:32px; align-items:start; }
+  .acc-text { font-size:15px; color:var(--text); line-height:1.7; }
+  .acc-cta { margin-top:16px; font-size:14px; font-weight:600; color:var(--green-d); display:inline-flex; align-items:center; gap:6px; }
+  .acc-visual { background:var(--bg-alt); border-radius:12px; padding:18px; min-height:150px; border:1px solid var(--border); }
+  .fmm { background:#fff; border-radius:10px; border:1px solid var(--border); overflow:hidden; box-shadow:var(--shadow-sm); }
+  .fmm-bar { background:#F9FAFB; border-bottom:1px solid var(--border); padding:8px 12px; display:flex; align-items:center; gap:6px; }
+  .fmm-dot { width:8px; height:8px; border-radius:50%; }
+  .fmm-body { padding:12px; }
+  .fmm-row { display:flex; align-items:center; gap:8px; padding:7px 0; border-bottom:1px solid #F3F4F6; font-size:11px; }
+  .fmm-row:last-child { border:none; }
+  .fmm-av { width:24px; height:24px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:9px; font-weight:700; color:#fff; flex-shrink:0; }
+  .fmm-name { font-weight:600; color:var(--dark); min-width:72px; }
+  .fmm-msg { color:var(--muted); flex:1; font-size:11px; }
+  .fmm-ai { font-size:9px; background:var(--purple-l); color:var(--purple); padding:2px 6px; border-radius:4px; font-weight:600; }
+
+  /* FREDDY */
+  .freddy-section { background:var(--dark); color:#fff; position:relative; overflow:hidden; }
+  .freddy-section::before { content:''; position:absolute; top:-200px; right:-180px; width:560px; height:560px; border-radius:50%; background:radial-gradient(circle,rgba(27,174,132,.1) 0%,transparent 70%); pointer-events:none; }
+  .freddy-label { font-size:11px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--green); margin-bottom:16px; display:flex; align-items:center; gap:7px; }
+  .freddy-label::before { content:''; width:7px; height:7px; border-radius:50%; background:var(--green); display:inline-block; }
+  .freddy-title { font-size:clamp(28px,3.5vw,42px); font-weight:800; color:#fff; line-height:1.12; margin-bottom:16px; letter-spacing:-.025em; }
+  .freddy-title em { color:var(--green); font-style:normal; }
+  .freddy-sub { font-size:16px; color:rgba(255,255,255,.58); line-height:1.7; margin-bottom:32px; }
+  .freddy-feats { display:flex; flex-direction:column; gap:18px; margin-bottom:36px; }
+  .freddy-feat { display:flex; align-items:flex-start; gap:14px; }
+  .freddy-feat-icon { width:38px; height:38px; border-radius:10px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:16px; }
+  .freddy-feat-text strong { display:block; font-size:14px; font-weight:600; color:#fff; margin-bottom:2px; }
+  .freddy-feat-text span { font-size:13px; color:rgba(255,255,255,.52); line-height:1.5; }
+  .chat-mock { background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); border-radius:18px; overflow:hidden; }
+  .chat-topbar { background:rgba(255,255,255,.06); border-bottom:1px solid rgba(255,255,255,.08); padding:14px 18px; display:flex; align-items:center; justify-content:space-between; }
+  .chat-dot-g { width:8px; height:8px; border-radius:50%; background:var(--green); animation:pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.35} }
+  .chat-status-text { font-size:13px; color:rgba(255,255,255,.62); font-weight:500; margin-left:8px; }
+  .chat-badge { font-size:10px; background:rgba(27,174,132,.18); color:var(--green); padding:3px 10px; border-radius:99px; font-weight:600; border:1px solid rgba(27,174,132,.28); }
+  .chat-body { padding:22px; display:flex; flex-direction:column; gap:14px; }
+  .chat-msg { max-width:85%; }
+  .chat-msg.user { align-self:flex-end; }
+  .chat-bubble { padding:11px 15px; border-radius:14px; font-size:13px; line-height:1.55; }
+  .chat-msg.user .chat-bubble { background:rgba(255,255,255,.1); color:rgba(255,255,255,.9); border-bottom-right-radius:3px; }
+  .chat-msg.ai .chat-bubble { background:rgba(27,174,132,.12); color:rgba(255,255,255,.9); border-bottom-left-radius:3px; border:1px solid rgba(27,174,132,.22); }
+  .chat-meta { font-size:10px; color:rgba(255,255,255,.32); margin-top:5px; text-align:right; }
+  .chat-msg.ai .chat-meta { text-align:left; }
+  .chat-ai-label { display:flex; align-items:center; gap:5px; margin-bottom:6px; }
+  .chat-ai-label span { font-size:10px; font-weight:700; color:var(--green); text-transform:uppercase; letter-spacing:.06em; }
+  .res-badge { background:rgba(27,174,132,.12); border:1px solid rgba(27,174,132,.28); border-radius:10px; padding:11px 15px; display:flex; align-items:center; gap:9px; }
+  .res-badge-text { font-size:12px; font-weight:600; color:var(--green); }
+
+  /* PRICING */
+  .pricing-section { background:var(--bg-alt); }
+  .pricing-toggle { display:flex; align-items:center; gap:4px; margin:24px auto 44px; background:var(--border); border-radius:10px; padding:4px; width:fit-content; }
+  .toggle-btn { font-size:14px; font-weight:500; color:var(--muted); cursor:pointer; padding:7px 20px; border-radius:7px; transition:all .15s; white-space:nowrap; }
+  .toggle-btn.active { color:var(--dark); font-weight:600; background:#fff; box-shadow:var(--shadow-sm); }
+  .toggle-save { font-size:11px; background:var(--green-xl); color:var(--green-d); padding:2px 7px; border-radius:99px; font-weight:600; margin-left:4px; border:1px solid var(--green-l); }
+  .pricing-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; align-items:start; }
+  .plan-card { background:#fff; border:1px solid var(--border); border-radius:18px; padding:30px; position:relative; }
+  .plan-card.featured { border-color:var(--dark); border-width:2px; transform:scale(1.03); box-shadow:0 8px 32px rgba(17,24,39,.12); }
+  .plan-badge { position:absolute; top:-13px; left:50%; transform:translateX(-50%); background:var(--dark); color:#fff; font-size:11px; font-weight:700; padding:4px 16px; border-radius:99px; white-space:nowrap; }
+  .plan-name { font-size:17px; font-weight:700; color:var(--dark); margin-bottom:6px; }
+  .plan-desc { font-size:13px; color:var(--muted); margin-bottom:20px; line-height:1.55; }
+  .plan-amount { font-size:42px; font-weight:900; color:var(--dark); line-height:1; letter-spacing:-.03em; }
+  .plan-amount sup { font-size:20px; font-weight:700; vertical-align:top; margin-top:7px; margin-right:2px; }
+  .plan-period { font-size:13px; color:var(--muted); margin-bottom:24px; }
+  .plan-features { list-style:none; display:flex; flex-direction:column; gap:10px; margin-bottom:28px; min-height:140px; }
+  .plan-feature { display:flex; align-items:flex-start; gap:9px; font-size:14px; color:var(--text); }
+  .plan-check { color:var(--green); flex-shrink:0; margin-top:1px; }
+  .plan-cta { width:100%; justify-content:center; border-radius:9px; }
+  .plan-cta-outline { background:transparent; color:var(--dark); border:1.5px solid var(--border); }
+  .plan-cta-outline:hover { border-color:#9CA3AF; background:var(--bg-alt); }
+  .pricing-footer { text-align:center; margin-top:28px; display:flex; align-items:center; justify-content:center; gap:20px; flex-wrap:wrap; }
+  .pricing-footer a { font-size:14px; color:var(--green-d); font-weight:500; }
+
+  /* TESTIMONIALS */
+  .t-card { background:#fff; border:1px solid var(--border); border-radius:18px; padding:28px; display:flex; flex-direction:column; gap:16px; transition:box-shadow .2s; }
+  .t-card:hover { box-shadow:var(--shadow); }
+  .t-stars { color:#FBBF24; font-size:14px; letter-spacing:2px; }
+  .t-quote { font-size:15px; color:var(--dark); line-height:1.72; flex:1; }
+  .t-author { display:flex; align-items:center; gap:12px; padding-top:16px; border-top:1px solid var(--border); }
+  .t-av { width:42px; height:42px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:700; color:#fff; flex-shrink:0; }
+  .t-name { font-size:14px; font-weight:600; color:var(--dark); }
+  .t-role { font-size:12px; color:var(--muted); }
+  .t-li { font-size:11px; color:#0A66C2; margin-top:2px; }
+  .t-co { margin-left:auto; font-size:12px; font-weight:700; color:#C4C9D4; }
+  .t-outcome { background:var(--bg-alt); border-radius:8px; border:1px solid var(--border); padding:9px 14px; font-size:13px; font-weight:600; color:var(--dark); display:flex; align-items:center; gap:6px; }
+
+  /* INT */
+  .int-section { background:var(--bg-alt); border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+  .int-inner { background:#fff; border:1px solid var(--border); border-radius:20px; padding:48px; }
+  .int-grid { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:28px; }
+  .int-chip { background:var(--bg-alt); border:1px solid var(--border); border-radius:10px; padding:10px 20px; display:flex; align-items:center; gap:8px; font-size:14px; font-weight:600; color:var(--dark); transition:all .15s; }
+  .int-chip:hover { border-color:var(--dark); background:#fff; box-shadow:var(--shadow-sm); }
+  .int-footer { margin-top:22px; text-align:center; font-size:14px; color:var(--muted); }
+  .int-footer a { color:var(--green-d); font-weight:600; }
+
+  /* FAQ */
+  .faq-section { background:var(--bg-alt); }
+  .faq-list { max-width:740px; margin:36px auto 0; display:flex; flex-direction:column; gap:4px; }
+  .faq-item { background:#fff; border:1px solid var(--border); border-radius:12px; overflow:hidden; }
+  .faq-q { display:flex; align-items:center; justify-content:space-between; padding:18px 22px; cursor:pointer; transition:background .15s; gap:16px; }
+  .faq-q:hover, .faq-q.open { background:var(--bg-alt); }
+  .faq-q-text { font-size:15px; font-weight:600; color:var(--dark); line-height:1.4; }
+  .faq-arrow { color:var(--muted); font-size:18px; flex-shrink:0; transition:transform .2s; }
+  .faq-arrow.open { transform:rotate(180deg); }
+  .faq-a { display:none; padding:0 22px 18px; font-size:14px; color:var(--muted); line-height:1.75; }
+  .faq-a.open { display:block; }
+
+  /* FINAL CTA */
+  .final-cta { background:#fff; padding:80px 0; border-top:1px solid var(--border); }
+  .final-card { background:var(--dark); border-radius:24px; padding:72px 48px; position:relative; overflow:hidden; max-width:860px; margin:0 auto; text-align:center; }
+  .final-card::before { content:''; position:absolute; top:-160px; left:50%; transform:translateX(-50%); width:540px; height:540px; border-radius:50%; background:radial-gradient(circle,rgba(27,174,132,.13) 0%,transparent 70%); pointer-events:none; }
+  .final-card::after { content:''; position:absolute; bottom:-110px; right:-70px; width:300px; height:300px; border-radius:50%; background:radial-gradient(circle,rgba(124,58,237,.1) 0%,transparent 70%); pointer-events:none; }
+  .final-inner { position:relative; z-index:1; }
+  .final-title { font-size:clamp(30px,3.5vw,46px); font-weight:900; color:#fff; line-height:1.1; margin-bottom:16px; letter-spacing:-.03em; }
+  .final-title em { color:var(--green); font-style:normal; }
+  .final-sub { font-size:17px; color:rgba(255,255,255,.58); line-height:1.65; margin-bottom:36px; max-width:540px; margin-inline:auto; }
+  .final-ctas { display:flex; justify-content:center; gap:14px; flex-wrap:wrap; }
+  .final-friction { font-size:13px; color:rgba(255,255,255,.38); margin-top:16px; }
+  .trust-badges { display:flex; justify-content:center; align-items:center; gap:10px; flex-wrap:wrap; margin-top:36px; padding-top:32px; border-top:1px solid rgba(255,255,255,.1); }
+  .trust-badge { display:flex; align-items:center; gap:6px; font-size:12px; font-weight:500; color:rgba(255,255,255,.5); background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); border-radius:8px; padding:8px 14px; }
+
+  /* FOOTER */
+  .footer { background:var(--dark); padding:22px 0; border-top:1px solid rgba(255,255,255,.06); }
+  .footer-inner { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+  .footer-copy { font-size:13px; color:rgba(255,255,255,.28); }
+  .footer-links { display:flex; gap:20px; flex-wrap:wrap; }
+  .footer-links a { font-size:12px; color:rgba(255,255,255,.28); transition:color .15s; }
+  .footer-links a:hover { color:rgba(255,255,255,.6); }
+
+  /* ANIMATIONS */
+  .fade-up { opacity:0; transform:translateY(20px); transition:opacity .5s,transform .5s; }
+  .fade-up.visible { opacity:1; transform:translateY(0); }
+
+  /* RESPONSIVE */
+  @media(max-width:960px){
+    .hero-grid { grid-template-columns:1fr; }
+    .form-card { max-width:520px; margin:0 auto; }
+    .grid-3 { grid-template-columns:1fr; }
+    .stats-grid { grid-template-columns:repeat(2,1fr); }
+    .stat-card+.stat-card { border-left:none; }
+    .stat-card:nth-child(3),.stat-card:nth-child(4) { border-top:1px solid var(--border); }
+    .acc-body.open { grid-template-columns:1fr; }
+    .pricing-grid { grid-template-columns:1fr; max-width:480px; margin:0 auto; }
+    .plan-card.featured { transform:scale(1); }
+    .nav-links { display:none; }
+    .int-inner { padding:32px 24px; }
+  }
+  @media(max-width:600px){
+    .section { padding:60px 0; }
+    .stats-grid { grid-template-columns:1fr; }
+    .stat-card+.stat-card { border-left:none; border-top:1px solid var(--border); }
+    .final-ctas { flex-direction:column; align-items:center; }
+    .final-card { padding:48px 24px; border-radius:18px; }
+    .form-row { grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <svg viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="14" fill="#1BAE84"/><path d="M8 17.5c0-2.8 2.2-5 5-5H18v1.6A5 5 0 0113 19H9a1 1 0 01-1-1v-.5z" fill="white" opacity=".92"/><path d="M8 10.5c0-.8.7-.9 1-.9H13a5 5 0 015 5v2h-5.5A5 5 0 018 11.5v-1z" fill="white"/></svg>
+        <span>freshdesk</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="nav-cta">
+        <div class="nav-existing">Already a customer? <a href="#">Log in →</a></div>
+        <a href="#form" class="btn btn-primary">Get a Demo</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+
+      <!-- LEFT -->
+      <div class="hero-left">
+        <div class="pill">
+          <span class="pill-dot" style="background:var(--green)"></span>
+          AI-Powered Customer Service
+        </div>
+        <h1>Scale your support<br><em>without scaling cost.</em></h1>
+        <p class="hero-sub">Freshdesk brings every channel, conversation, and AI insight into one workspace — so your team resolves faster, every time.</p>
+
+        <div class="benefit-list">
+          <div class="benefit-item">
+            <div class="benefit-icon">🤖</div>
+            <div>
+              <div class="benefit-text">80% of queries resolved by Freddy AI</div>
+              <div class="benefit-sub">No agent required — AI handles it end-to-end</div>
+            </div>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-icon">⚡</div>
+            <div>
+              <div class="benefit-text">Under 2 minutes average resolution time</div>
+              <div class="benefit-sub">Fastest in the enterprise CX category on G2</div>
+            </div>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-icon">🔗</div>
+            <div>
+              <div class="benefit-text">One workspace — every channel connected</div>
+              <div class="benefit-sub">Email, chat, phone, social — all in one command centre</div>
+            </div>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-icon">📊</div>
+            <div>
+              <div class="benefit-text">Full visibility into AI — what it's doing, live</div>
+              <div class="benefit-sub">No more flying blind. Freddy AI Insights shows everything</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-proof">
+          <span class="hero-proof-label">Trusted by:</span>
+          <div class="hero-proof-logos">
+            <span class="hp-logo italic">klarna</span>
+            <span class="hp-logo">Forbes</span>
+            <span class="hp-logo" style="font-weight:900;font-size:12px;letter-spacing:.12em">PEPSICO</span>
+            <span class="hp-logo light">Bridgestone</span>
+          </div>
+          <span class="hero-proof-label" style="margin-left:4px">+ 74,000 more</span>
+        </div>
+      </div>
+
+      <!-- RIGHT: FORM -->
+      <div id="form">
+        <div class="form-card">
+          <div class="form-header">
+            <div class="form-title">Talk to a Freshdesk Expert</div>
+            <div class="form-subtitle">Get a personalized 30-minute demo — no generic slides, no hard sell.</div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label>First Name</label>
+              <input type="text" placeholder="Sarah">
+            </div>
+            <div class="form-field">
+              <label>Last Name</label>
+              <input type="text" placeholder="Johnson">
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label>Work Email</label>
+            <input type="email" placeholder="sarah@company.com">
+          </div>
+
+          <div class="form-field">
+            <label>Company Name</label>
+            <input type="text" placeholder="Acme Inc.">
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label>Team Size</label>
+              <div class="select-wrap">
+                <select>
+                  <option value="">Select team size</option>
+                  <option>1–10 agents</option>
+                  <option>11–50 agents</option>
+                  <option>51–200 agents</option>
+                  <option>200+ agents</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-field">
+              <label>Current Tool</label>
+              <div class="select-wrap">
+                <select>
+                  <option value="">Select platform</option>
+                  <option>Zendesk</option>
+                  <option>Intercom</option>
+                  <option>Salesforce</option>
+                  <option>Other</option>
+                  <option>None yet</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn btn-primary form-submit">Book My Demo →</button>
+
+          <div class="form-trust">
+            <div class="form-trust-item"><span>🔒</span> Your data is safe</div>
+            <div class="form-trust-item"><span>📅</span> Usually responds within 1 hour</div>
+            <div class="form-trust-item"><span>✅</span> No commitment</div>
+          </div>
+
+          <div class="form-divider">
+            <div class="form-divider-line"></div>
+            <div class="form-divider-text">or start immediately</div>
+            <div class="form-divider-line"></div>
+          </div>
+
+          <a href="#trial" class="btn btn-outline form-trial-btn">Start Free Trial — No Credit Card</a>
+
+          <div class="form-social-proof">
+            <div class="form-avatars">
+              <div class="form-avatar" style="background:#10B981">SB</div>
+              <div class="form-avatar" style="background:#6366F1">AK</div>
+              <div class="form-avatar" style="background:#F59E0B">MR</div>
+              <div class="form-avatar" style="background:#EF4444">JT</div>
+            </div>
+            <div class="form-sp-text"><strong>74,000+</strong> support teams use Freshdesk — join them today.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- LOGOS -->
+<section class="logos-strip">
+  <div class="container">
+    <div class="logos-label">Trusted by 74,000+ businesses worldwide</div>
+    <div class="logos-row">
+      <span class="logo-wm lw-klarna">klarna</span>
+      <span class="logo-wm lw-sp">S&amp;P Global</span>
+      <span class="logo-wm lw-pepsi">PEPSICO</span>
+      <span class="logo-wm lw-bridge">Bridgestone</span>
+      <span class="logo-wm lw-forbes">Forbes</span>
+      <span class="logo-wm lw-pearson">Pearson</span>
+      <span class="logo-wm lw-ingram">INGRAM</span>
+      <div class="logos-g2"><span class="logos-g2-stars">★★★★½</span><div class="logos-g2-text">4.5 on G2 · 3,200+ reviews</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-section section-sm">
+  <div class="container">
+    <div class="center" style="margin-bottom:36px">
+      <div class="pill" style="margin-bottom:16px"><span class="pill-dot" style="background:var(--green)"></span>Results</div>
+      <h2 class="section-title">Industry-leading results</h2>
+    </div>
+    <div class="stats-grid fade-up">
+      <div class="stat-card"><div class="stat-num">80%</div><div class="stat-label">Queries auto-resolved<br>with Freddy AI</div></div>
+      <div class="stat-card"><div class="stat-num">&lt;2 min</div><div class="stat-label">Average conversational<br>resolution time</div></div>
+      <div class="stat-card"><div class="stat-num">97%</div><div class="stat-label">Omnichannel first contact<br>resolution rate</div></div>
+      <div class="stat-card"><div class="stat-num">60%</div><div class="stat-label">Improved agent productivity<br>with AI Copilot</div></div>
+    </div>
+    <p class="stat-source">*Stats from <a href="#">Customer Results</a> and <a href="#">Benchmark Report 2025</a></p>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="section" style="background:#fff">
+  <div class="container">
+    <div class="center" style="margin-bottom:52px">
+      <div class="pill"><span class="pill-dot" style="background:var(--orange)"></span>Sound familiar?</div>
+      <h2 class="section-title">Customer service shouldn't<br>be this hard.</h2>
+      <p class="section-sub center">Your team is working harder than ever — but the tools are working against them.</p>
+    </div>
+    <div class="grid-3">
+      <div class="problem-card fade-up"><div class="problem-icon">🗂️</div><div class="problem-title">Agents juggling 6+ tools per ticket</div><div class="problem-body">Switching between email, chat, CRM, and ticketing systems wastes time and breaks context. Customers feel the friction.</div></div>
+      <div class="problem-card fade-up" style="transition-delay:.08s"><div class="problem-icon">📉</div><div class="problem-title">Tickets falling through the cracks</div><div class="problem-body">Without a unified view, tickets get missed, SLAs get breached, and customers escalate before you even notice.</div></div>
+      <div class="problem-card fade-up" style="transition-delay:.16s"><div class="problem-icon">🤖</div><div class="problem-title">No visibility into what AI is doing</div><div class="problem-body">You've invested in automation but can't see resolution rates, bot behaviour, or where handoffs are failing.</div></div>
+    </div>
+    <div class="problem-transition">
+      <p>There's a better way. <em>Freshdesk Omni was built for exactly this.</em> One workspace. People-first AI. Complete visibility.</p>
+      <a href="#features" class="btn btn-primary">See How It Works →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features-section section" id="features">
+  <div class="container">
+    <div class="center">
+      <div class="pill"><span class="pill-dot" style="background:var(--green)"></span>Features</div>
+      <h2 class="section-title">Be resolution ready from day one.</h2>
+      <p class="section-sub center">One connected workspace. People-first AI. Complete visibility across every channel.</p>
+    </div>
+    <div class="accordion">
+      <div class="acc-item">
+        <div class="acc-header open" onclick="toggleAcc(this)">
+          <span class="acc-title">Unified command centre — resolve faster, stress less</span>
+          <div class="acc-toggle open"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+        </div>
+        <div class="acc-body open">
+          <div>
+            <p class="acc-text">Remove channel and context silos with the Freshdesk Command Centre. Bring every conversation, customer insight, and AI intelligence into one place so agents stay locked in and ready to resolve.</p>
+            <ul style="margin-top:14px;display:flex;flex-direction:column;gap:8px;list-style:none">
+              <li style="display:flex;gap:8px;font-size:14px;color:var(--text)"><span style="color:var(--green)">✓</span> Unified inbox across email, chat, phone, and social</li>
+              <li style="display:flex;gap:8px;font-size:14px;color:var(--text)"><span style="color:var(--green)">✓</span> AI-generated conversation summaries and next actions</li>
+              <li style="display:flex;gap:8px;font-size:14px;color:var(--text)"><span style="color:var(--green)">✓</span> Real-time customer context and full ticket history</li>
+            </ul>
+            <a href="#form" class="acc-cta">See the Command Centre in action →</a>
+          </div>
+          <div class="acc-visual">
+            <div class="fmm">
+              <div class="fmm-bar"><div class="fmm-dot" style="background:#FF5F57"></div><div class="fmm-dot" style="background:#FEBC2E;margin-left:4px"></div><div class="fmm-dot" style="background:#28C840;margin-left:4px"></div><span style="font-size:11px;color:var(--muted);margin-left:8px">Open Tickets — All Channels</span></div>
+              <div class="fmm-body">
+                <div class="fmm-row"><div class="fmm-av" style="background:#6366F1">M</div><span class="fmm-name">Monica S.</span><span class="fmm-msg">Sweater does not fit…</span><span class="fmm-ai">AI Draft</span></div>
+                <div class="fmm-row"><div class="fmm-av" style="background:#F59E0B">J</div><span class="fmm-name">Jordan S.</span><span class="fmm-msg">Custom initials order…</span></div>
+                <div class="fmm-row"><div class="fmm-av" style="background:#10B981">E</div><span class="fmm-name">Emma D.</span><span class="fmm-msg">Discount code issue</span><span class="fmm-ai">AI Summary</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <span class="acc-title">Let AI resolve the routine — your team handles the rest</span>
+          <div class="acc-toggle"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+        </div>
+        <div class="acc-body">
+          <div>
+            <p class="acc-text">Freddy AI resolves up to 80% of routine queries automatically. Freddy AI Copilot assists agents in real time with suggested replies, summaries, and next-best actions.</p>
+            <ul style="margin-top:14px;display:flex;flex-direction:column;gap:8px;list-style:none">
+              <li style="display:flex;gap:8px;font-size:14px;color:var(--text)"><span style="color:var(--green)">✓</span> AI Agents that resolve queries 24/7</li>
+              <li style="display:flex;gap:8px;font-size:14px;color:var(--text)"><span style="color:var(--green)">✓</span> AI Copilot with real-time reply suggestions</li>
+              <li style="display:flex;gap:8px;font-size:14px;color:var(--text)"><span style="color:var(--green)">✓</span> AI Insights — see exactly what AI is doing</li>
+            </ul>
+            <a href="#form" class="acc-cta">See Freddy AI in action →</a>
+          </div>
+          <div class="acc-visual" style="background:var(--purple-l);border-color:#DDD6FE">
+            <div class="fmm">
+              <div class="fmm-bar"><div class="fmm-dot" style="background:#7C3AED"></div><span style="font-size:11px;color:var(--purple);margin-left:8px;font-weight:600">Freddy AI Agent · Active</span></div>
+              <div class="fmm-body" style="display:flex;flex-direction:column;gap:8px">
+                <div style="background:var(--purple-l);border-radius:8px;padding:8px 10px;font-size:11px;color:var(--purple);border:1px solid #DDD6FE"><strong>Customer:</strong> Where is my order? It was due yesterday.</div>
+                <div style="background:var(--green-xl);border-radius:8px;padding:8px 10px;font-size:11px;color:var(--green-d);border:1px solid var(--green-l)"><strong>Freddy AI:</strong> Found your order #SF25456 — arrives tomorrow. Sending tracking link now!</div>
+                <div style="display:flex;align-items:center;gap:6px;font-size:10px;color:var(--green-d);font-weight:700"><span>✓</span> Resolved without agent · 23 seconds</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:40px;text-align:center">
+      <a href="#form" class="btn btn-primary btn-lg">Book a Demo to See All Features</a>
+    </div>
+  </div>
+</section>
+
+<!-- FREDDY AI -->
+<section class="freddy-section section">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center">
+      <div>
+        <div class="freddy-label">Meet Freddy AI</div>
+        <h2 class="freddy-title">AI that works <em>for</em> your team,<br>not instead of them.</h2>
+        <p class="freddy-sub">From AI Agents that resolve queries end-to-end, to Copilot for agents and Insights for leaders — Freddy covers the entire support lifecycle.</p>
+        <div class="freddy-feats">
+          <div class="freddy-feat"><div class="freddy-feat-icon">🤖</div><div class="freddy-feat-text"><strong>Freddy AI Agent</strong><span>Resolves 80% of routine queries automatically. Trained on your knowledge base.</span></div></div>
+          <div class="freddy-feat"><div class="freddy-feat-icon">✨</div><div class="freddy-feat-text"><strong>Freddy AI Copilot</strong><span>Real-time reply suggestions and ticket summaries for every agent.</span></div></div>
+          <div class="freddy-feat"><div class="freddy-feat-icon">📊</div><div class="freddy-feat-text"><strong>Freddy AI Insights</strong><span>Full visibility into AI performance, handoff rates, and customer sentiment.</span></div></div>
+        </div>
+        <a href="#form" class="btn btn-green btn-lg">Book a Demo</a>
+      </div>
+      <div>
+        <div class="chat-mock">
+          <div class="chat-topbar">
+            <div style="display:flex;align-items:center"><div class="chat-dot-g"></div><span class="chat-status-text">Freddy AI Agent · Online 24/7</span></div>
+            <span class="chat-badge">AI Handling</span>
+          </div>
+          <div class="chat-body">
+            <div class="chat-msg user"><div class="chat-bubble">Hi, where's my order? Due yesterday, I'm travelling in two days.</div><div class="chat-meta">10:24 AM</div></div>
+            <div class="chat-msg ai">
+              <div class="chat-ai-label"><svg width="10" height="10" viewBox="0 0 24 24" fill="#1BAE84"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span>Freddy AI</span></div>
+              <div class="chat-bubble">Hi John! Your order #FW-29847 is in transit and arrives <strong>tomorrow</strong>. I've sent tracking to your email. 📦</div>
+              <div class="chat-meta">10:24 AM · Resolved in 12 seconds</div>
+            </div>
+            <div class="res-badge"><span style="font-size:16px">✅</span><div class="res-badge-text">Resolved by Freddy AI · No agent needed · 12 seconds</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing-section section" id="pricing">
+  <div class="container">
+    <div class="center">
+      <div class="pill"><span class="pill-dot" style="background:var(--green)"></span>Pricing</div>
+      <h2 class="section-title">Start free. Scale as you grow.</h2>
+      <p class="section-sub center">No hidden fees. No surprises.</p>
+    </div>
+    <div class="pricing-toggle"><span class="toggle-btn active">Monthly</span><span class="toggle-btn">Annual <span class="toggle-save">Save 20%</span></span></div>
+    <div class="pricing-grid">
+      <div class="plan-card fade-up">
+        <div class="plan-name">Free</div>
+        <div class="plan-desc">For small teams getting started.</div>
+        <div class="plan-amount"><sup>$</sup>0</div>
+        <div class="plan-period">Free for 1–2 agents, forever</div>
+        <ul class="plan-features">
+          <li class="plan-feature"><span class="plan-check">✓</span> Integrated ticketing</li>
+          <li class="plan-feature"><span class="plan-check">✓</span> Knowledge base</li>
+          <li class="plan-feature"><span class="plan-check">✓</span> Pre-built reports</li>
+          <li class="plan-feature"><span class="plan-check">✓</span> Email &amp; social ticketing</li>
+        </ul>
+        <a href="#trial" class="btn plan-cta plan-cta-outline">Start for Free</a>
+      </div>
+      <div class="plan-card featured fade-up" style="transition-delay:.08s">
+        <div class="plan-badge">Most Popular</div>
+        <div class="plan-name">Pro</div>
+        <div class="plan-desc">For growing teams that need AI and omnichannel.</div>
+        <div class="plan-amount"><sup>$</sup>29</div>
+        <div class="plan-period">per agent / month</div>
+        <ul class="plan-features">
+          <li class="plan-feature"><span class="plan-check">✓</span> Everything in Free</li>
+          <li class="plan-feature"><span class="plan-check">✓</span> Freddy AI Agent</li>
+          <li class="plan-feature"><span class="plan-check">✓</span> Omnichannel support</li>
+          <li class="plan-feature"><span class="plan-check">✓</span> Advanced automations</li>
+        </ul>
+        <a href="#form" class="btn btn-primary plan-cta">Book a Demo</a>
+      </div>
+      <div class="plan-card fade-up" style="transition-delay:.16s">
+        <div class="plan-name">Enterprise</div>
+        <div class="plan-desc">For large teams with advanced needs.</div>
+        <div class="plan-amount" style="font-size:30px;font-weight:800">Custom</div>
+        <div class="plan-period">Tailored to your team</div>
+        <ul class="plan-features">
+          <li class="plan-feature"><span class="plan-check">✓</span> Everything in Pro</li>
+          <li class="plan-feature"><span class="plan-check">✓</span> Freddy AI Copilot + Insights</li>
+          <li class="plan-feature"><span class="plan-check">✓</span> SSO, audit logs, IP whitelist</li>
+          <li class="plan-feature"><span class="plan-check">✓</span> Dedicated onboarding</li>
+        </ul>
+        <a href="#form" class="btn plan-cta plan-cta-outline">Get a Demo</a>
+      </div>
+    </div>
+    <div class="pricing-footer"><a href="#">Compare all features →</a><span style="color:var(--border)">·</span><a href="#faq">See FAQ →</a><span style="color:var(--border)">·</span><a href="#form">Talk to Sales →</a></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section" style="background:#fff" id="reviews">
+  <div class="container">
+    <div class="center" style="margin-bottom:52px">
+      <div class="pill"><span class="pill-dot" style="background:var(--orange)"></span>Testimonials</div>
+      <h2 class="section-title">What our customers say</h2>
+    </div>
+    <div class="grid-3">
+      <div class="t-card fade-up">
+        <div class="t-stars">★★★★★</div>
+        <div class="t-outcome">🤖 30% of queries auto-resolved</div>
+        <p class="t-quote">"AI chatbots now answer up to 30% of questions, freeing up agents to spend more time sharing their crafting knowledge with customers."</p>
+        <div class="t-author"><div class="t-av" style="background:#10B981">SB</div><div><div class="t-name">Simon Birch</div><div class="t-role">Customer Service Manager</div><div class="t-li">🔗 linkedin.com/in/simonbirch</div></div><div class="t-co">Hobbycraft</div></div>
+      </div>
+      <div class="t-card fade-up" style="transition-delay:.08s">
+        <div class="t-stars">★★★★★</div>
+        <div class="t-outcome">⚡ 45% reduction in first response time</div>
+        <p class="t-quote">"We switched from Zendesk 18 months ago and haven't looked back. Resolution time dropped 45% in the first month — migration was seamless."</p>
+        <div class="t-author"><div class="t-av" style="background:#6366F1">AK</div><div><div class="t-name">Aisha Khan</div><div class="t-role">Head of Customer Operations</div><div class="t-li">🔗 linkedin.com/in/aishakhan</div></div><div class="t-co">Bridgestone</div></div>
+      </div>
+      <div class="t-card fade-up" style="transition-delay:.16s">
+        <div class="t-stars">★★★★★</div>
+        <div class="t-outcome">📈 60% improvement in agent productivity</div>
+        <p class="t-quote">"Freddy AI Copilot transformed how our agents work. They're handling 60% more tickets per day with fewer errors."</p>
+        <div class="t-author"><div class="t-av" style="background:#F59E0B">MR</div><div><div class="t-name">Marcus Reid</div><div class="t-role">VP Customer Experience</div><div class="t-li">🔗 linkedin.com/in/marcusreid</div></div><div class="t-co">TotalExpert</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTEGRATIONS -->
+<section class="int-section section-sm">
+  <div class="container">
+    <div class="int-inner">
+      <div class="center">
+        <div class="pill"><span class="pill-dot" style="background:var(--purple)"></span>Integrations</div>
+        <h2 class="section-title">Works with the tools your team already uses</h2>
+        <p class="section-sub center">Seamlessly connected with 1,000+ apps.</p>
+      </div>
+      <div class="int-grid">
+        <div class="int-chip"><span style="font-size:18px">💬</span> Slack</div>
+        <div class="int-chip"><span style="font-size:18px">☁️</span> Salesforce</div>
+        <div class="int-chip"><span style="font-size:18px">🔶</span> HubSpot</div>
+        <div class="int-chip"><span style="font-size:18px">🛍️</span> Shopify</div>
+        <div class="int-chip"><span style="font-size:18px">🔵</span> Jira</div>
+        <div class="int-chip"><span style="font-size:18px">💚</span> WhatsApp</div>
+        <div class="int-chip"><span style="font-size:18px">🔷</span> Microsoft Teams</div>
+        <div class="int-chip"><span style="font-size:18px">↗️</span> Zendesk Migration</div>
+      </div>
+      <div class="int-footer">and <a href="#">1,000+ more apps</a> via the Freshworks Marketplace →</div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section section" id="faq">
+  <div class="container">
+    <div class="center">
+      <div class="pill"><span class="pill-dot" style="background:var(--orange)"></span>FAQ</div>
+      <h2 class="section-title">Frequently asked questions</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item"><div class="faq-q open" onclick="toggleFaq(this)"><span class="faq-q-text">What is Freshdesk Omni and how is it different from regular Freshdesk?</span><span class="faq-arrow open">▾</span></div><div class="faq-a open">Freshdesk Omni combines ticketing, omnichannel support (email, chat, phone, social), and AI agents in one unified workspace. Regular Freshdesk covers ticketing only. Omni is built for teams that need AI-powered, conversational support at scale.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">Is there a free trial? Do I need a credit card?</span><span class="faq-arrow">▾</span></div><div class="faq-a">Yes — Freshdesk offers a free plan for 1-2 agents (no time limit, no credit card). Paid plans come with a 14-day free trial. No credit card is required to start.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">What happens after I book a demo?</span><span class="faq-arrow">▾</span></div><div class="faq-a">You'll receive a calendar invite for a 30-minute call. A product specialist gives you a live walkthrough tailored to your use case — no generic slides, no hard sell, no commitment required.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">Can I migrate from Zendesk or Intercom?</span><span class="faq-arrow">▾</span></div><div class="faq-a">Yes — Freshdesk has a dedicated migration tool that transfers ticket history, contacts, knowledge base articles, and agent data. Most teams complete migration in under a week with zero data loss.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">Is Freshdesk secure and GDPR compliant?</span><span class="faq-arrow">▾</span></div><div class="faq-a">Yes. Freshdesk is SOC 2 Type II certified, GDPR compliant, and ISO 27001 certified. Enterprise plans include custom security configurations, audit logs, SSO, and IP whitelisting.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <div class="container">
+    <div class="final-card">
+      <div class="final-inner">
+        <div class="pill" style="background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.12);color:rgba(255,255,255,.45);margin-bottom:22px"><span class="pill-dot" style="background:var(--green)"></span>Get Started Today</div>
+        <h2 class="final-title">Scale your support<br><em>without scaling cost.</em></h2>
+        <p class="final-sub">Freshdesk Omni is trusted by 74,000+ businesses. Resolve faster, support smarter, grow without limits.</p>
+        <div class="final-ctas">
+          <a href="#form" class="btn btn-green btn-lg">Book a Demo</a>
+          <a href="#trial" class="btn btn-ghost btn-lg">Start Free Trial →</a>
+        </div>
+        <p class="final-friction">No credit card required · 14-day free trial · Cancel anytime</p>
+        <div class="trust-badges">
+          <div class="trust-badge"><span>🔒</span> SOC 2 Type II</div>
+          <div class="trust-badge"><span>🇪🇺</span> GDPR Compliant</div>
+          <div class="trust-badge"><span>✅</span> ISO 27001</div>
+          <div class="trust-badge"><span>⚡</span> 99.9% Uptime SLA</div>
+          <div class="trust-badge"><span>🎧</span> 24/7 Enterprise Support</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-copy">© 2026 Freshworks Inc. All Rights Reserved.</div>
+      <div class="footer-links"><a href="#">Privacy Policy</a><a href="#">Site Terms</a><a href="#">Cookie Policy</a><a href="#">Security</a><a href="#">Accessibility</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function toggleAcc(h){const i=h.closest('.acc-item'),b=i.querySelector('.acc-body'),t=h.querySelector('.acc-toggle'),o=h.classList.contains('open');document.querySelectorAll('.acc-header').forEach(x=>{x.classList.remove('open');x.querySelector('.acc-toggle').classList.remove('open');});document.querySelectorAll('.acc-body').forEach(x=>x.classList.remove('open'));if(!o){h.classList.add('open');t.classList.add('open');b.classList.add('open');}}
+  function toggleFaq(q){const i=q.closest('.faq-item'),a=i.querySelector('.faq-a'),r=q.querySelector('.faq-arrow'),o=q.classList.contains('open');q.classList.toggle('open',!o);a.classList.toggle('open',!o);r.classList.toggle('open',!o);}
+  document.querySelectorAll('.toggle-btn').forEach(b=>b.addEventListener('click',function(){document.querySelectorAll('.toggle-btn').forEach(x=>x.classList.remove('active'));this.classList.add('active');}));
+  const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');}),{threshold:.08});
+  document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
